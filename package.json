@@ -1,0 +1,8 @@
+{
+  "name": "git-learner",
+  "private": true,
+  "description": "Trang học Git tương tác cho người mới (tiếng Việt)",
+  "scripts": {
+    "test": "node tests/sim.test.js"
+  }
+}

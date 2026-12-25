@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Git for Beginners — Free Interactive Tutorial</title>
+<meta name="description" content="Learn Git from scratch in a simulated terminal right in your browser: commits, branches, pushing to GitHub, merge conflicts, a plain-English Git command finder and a safety checklist before you push.">
+<link rel="canonical" href="https://pha96.github.io/en/">
+<link rel="alternate" hreflang="vi" href="https://pha96.github.io/">
+<link rel="alternate" hreflang="en" href="https://pha96.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://pha96.github.io/en/">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e8590c">
+<!-- Privacy: no third-party requests are possible, and no referrer is sent when a visitor follows a link. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn Git for Beginners — Free Interactive Tutorial">
+<meta property="og:description" content="Learn Git from scratch in a simulated terminal right in your browser: commits, branches, pushing to GitHub, merge conflicts, a plain-English Git command finder and a safety checklist before you push.">
+<meta property="og:url" content="https://pha96.github.io/en/">
+<meta property="og:image" content="https://pha96.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Learn Git for Beginners — Free Interactive Tutorial","description":"Learn Git from scratch in a simulated terminal right in your browser: commits, branches, pushing to GitHub, merge conflicts, a plain-English Git command finder and a safety checklist before you push.","url":"https://pha96.github.io/en/","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Interactive tutorial","teaches":["Git basics","commits","branching and merging","GitHub",".gitignore","resolving merge conflicts","Git security"],"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"pha96","url":"https://github.com/pha96"}}</script>
+</head>
+<body>
+<header>
+  <h1><span>Git</span> for beginners</h1>
+  <nav id="nav" aria-label="Sections">
+    <a href="#learn" class="on">1. Interactive lessons</a>
+    <a href="#cases">2. Common situations</a>
+    <a href="#translate">3. Say it → Git command</a>
+    <a href="#safety">4. Publishing safely</a>
+  </nav>
+  <div id="prog" role="status"></div>
+  <a class="lang" href="../" hreflang="vi" lang="vi">Tiếng Việt</a>
+</header>
+<noscript><p class="card nojs">This page needs JavaScript for the simulated terminal and the interactive exercises.</p></noscript>
+<main>
+
+<section id="learn" class="on">
+  <h2>Learn Git by typing real commands</h2>
+  <p class="lead">This is a <b>simulated</b> terminal running in your browser — you cannot break anything. Git is like a “save game” button: every <b>commit</b> is a save point you can return to. Follow the steps below, type the command and press Enter.</p>
+  <div class="learn">
+    <div class="card lessons" id="lessons"></div>
+    <div class="card" id="lesson"></div>
+    <div>
+      <div class="term">
+        <div class="bar"><span>~/project — simulated terminal</span><span><button type="button" id="btnHelp">help</button> · <button type="button" id="btnClear">clear screen</button></span></div>
+        <div id="out" role="log" aria-live="polite"></div>
+        <div class="inrow"><span aria-hidden="true">$</span><input id="in" aria-label="Command line" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command, e.g. git status"></div>
+      </div>
+      <div class="viz" id="viz"></div>
+      <p class="note mt8">The diagram updates after every command: files move from the <b>working directory</b> → <code>git add</code> → <b>staging</b> → <code>git commit</code> → <b>local repository</b> → <code>git push</code> → <b>remote</b> (GitHub).</p>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>The most common Git situations and how to handle them</h2>
+  <p class="lead">Open a situation to see the fix step by step. Replace anything in <code>&lt;angle brackets&gt;</code> with your own value.</p>
+  <div class="grid2" id="caseList"></div>
+</section>
+
+<section id="translate">
+  <h2>Say what you want → get the Git command</h2>
+  <p class="lead">Describe what you want in plain English. You can also type a command starting with <code>git</code> to see what it means.</p>
+  <div class="two">
+    <div>
+      <label class="sr-only" for="q">What do you want to do with Git?</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Example: I committed by mistake and want to undo it but keep my code">
+      <div class="chips" id="chips"></div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+    <div class="card" id="quiz"></div>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>Publishing code to Git and GitHub safely</h2>
+  <p class="lead">Git history almost <b>never forgets</b>. Anything pushed to a public repository should be considered seen by the whole internet. Five minutes here will save you from the most expensive mistakes.</p>
+  <div class="stack" id="safeBody"></div>
+</section>
+</main>
+
+<footer>
+  <div class="card" id="privacy">
+    <h2>Your progress and privacy</h2>
+    <ul>
+      <li>Progress (finished lessons, ticked checklist items) is stored only in this browser's local storage, on your device.</li>
+      <li>No account, no cookies, no trackers or ads. The page sends no data anywhere and loads nothing from third-party servers.</li>
+      <li>Commands you type in the simulated terminal are never saved.</li>
+      <li>To continue on another device, export your progress to a file and import it there. You can delete the data at any time.</li>
+      <li>On a shared computer? The next person could see your progress — press “Delete data” when you finish.</li>
+      <li>The site is hosted on GitHub Pages; like any web host, GitHub may keep technical logs (such as IP addresses) under its own privacy policy.</li>
+    </ul>
+    <div class="data-actions">
+      <button type="button" class="btn" id="exportBtn">Export progress</button>
+      <label class="btn" for="importFile">Import progress</label>
+      <input class="sr-only" type="file" id="importFile" accept="application/json,.json">
+      <button type="button" class="btn" id="clearBtn">Delete data</button>
+      <span id="dataMsg" role="status"></span>
+    </div>
+  </div>
+  <p class="legal">© 2026 pha96. Source code released under the <a href="https://github.com/pha96/pha96.github.io/blob/main/LICENSE">MIT licence</a>; lesson content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — reuse it with attribution. <a href="https://github.com/pha96/pha96.github.io">Source on GitHub</a>.<br>Git and the Git logo are trademarks of Software Freedom Conservancy; GitHub is a trademark of GitHub, Inc. This is an independent learning project, not affiliated with or endorsed by either. The terminal on this page is an original simulation and contains no Git source code.</p>
+</footer>
+
+<!-- Classic scripts (no ES modules) so the page also works when opened straight from disk.
+     Order matters: content → lesson logic → simulator → interface → start-up. -->
+<script src="../js/content/en/ui.js"></script>
+<script src="../js/content/en/lessons.js"></script>
+<script src="../js/content/en/cases.js"></script>
+<script src="../js/content/en/commands.js"></script>
+<script src="../js/content/en/safety.js"></script>
+<script src="../js/lessons.js"></script>
+<script src="../js/sim.js"></script>
+<script src="../js/ui/utils.js"></script>
+<script src="../js/ui/store.js"></script>
+<script src="../js/ui/tabs.js"></script>
+<script src="../js/ui/learn.js"></script>
+<script src="../js/ui/cases.js"></script>
+<script src="../js/ui/translate.js"></script>
+<script src="../js/ui/safety.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

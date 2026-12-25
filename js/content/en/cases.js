@@ -1,0 +1,176 @@
+/* English: "Common situations" tab. t: title, r: risk 0-2, d: description, s: [command, note], w: warning. */
+var CASES = [
+  {
+    t: "Start a new project and put it on GitHub",
+    r: 0,
+    d: "You have a folder of code on your machine and want it on GitHub for the first time.",
+    s: [
+      ["git init", "Turn the folder into a Git repository"],
+      ['echo ".env" >> .gitignore', "Create .gitignore BEFORE adding anything"],
+      ["git status", "Review the list of files about to be uploaded"],
+      ["git add .", ""],
+      ['git commit -m "First commit"', ""],
+      ["git branch -M main", "Name the main branch main"],
+      ["git remote add origin <repo-url>", "The URL comes from the repository page you created on GitHub"],
+      ["git push -u origin main", ""],
+    ],
+    w: "When creating the repository on GitHub, choose Private unless you are sure the code may be public.",
+  },
+  {
+    t: "Download an existing project",
+    r: 0,
+    d: "Joining a team project or grabbing some open source code.",
+    s: [
+      ["git clone <repo-url>", "Downloads all code + history into a new folder"],
+      ["cd <folder-name>", ""],
+      ["git log --oneline -5", "See the 5 most recent commits"],
+    ],
+  },
+  {
+    t: "The everyday team workflow",
+    r: 0,
+    d: "The standard loop: update → branch → work → push → open a pull request.",
+    s: [
+      ["git switch main", ""],
+      ["git pull", "Get the latest code"],
+      ["git switch -c <feature-name>", "One branch per piece of work"],
+      ["git add <file>", "… after editing code"],
+      ['git commit -m "Describe the change"', ""],
+      ["git push -u origin <feature-name>", "Then open a pull request on GitHub so others can review it"],
+    ],
+  },
+  {
+    t: "Typo in the commit message (not pushed)",
+    r: 1,
+    d: "You notice the mistake right after committing.",
+    s: [['git commit --amend -m "Correct message"', "Replaces the most recent commit"]],
+    w: "Only when the commit has NOT been pushed. If it has, leave it, or talk to your team.",
+  },
+  {
+    t: "Forgot a file in the last commit",
+    r: 1,
+    d: "You committed, then remembered a missing file.",
+    s: [
+      ["git add <forgotten-file>", ""],
+      ["git commit --amend --no-edit", "Adds it to the latest commit and keeps the message"],
+    ],
+    w: "Same rule: only before pushing.",
+  },
+  {
+    t: "Broke a file and want the old version back",
+    r: 1,
+    d: "The file is not staged and you want to throw away its changes.",
+    s: [
+      ["git diff <file>", "Take one last look at what you are about to discard"],
+      ["git restore <file>", "Back to the version in the latest commit"],
+    ],
+    w: "Discarded changes are gone for good; Git keeps no copy.",
+  },
+  {
+    t: "Staged the wrong file",
+    r: 0,
+    d: "Not committed yet — it is only in staging.",
+    s: [["git restore --staged <file>", "Removes it from staging; the file's content is untouched"]],
+  },
+  {
+    t: "Undo the commit I just made (not pushed)",
+    r: 1,
+    d: "Wrong commit, too early, or you want to split it up.",
+    s: [
+      ["git reset --soft HEAD~1", "Removes the commit, KEEPS the changes staged — the safe choice"],
+      ["git reset --hard HEAD~1", "Removes the commit AND deletes the changes — only if you really want them gone"],
+    ],
+    w: "--hard has no undo for uncommitted changes. When in doubt, use --soft.",
+  },
+  {
+    t: "A bad commit is already pushed",
+    r: 0,
+    d: "The faulty commit is on the remote; others may have pulled it.",
+    s: [
+      ["git log --oneline", "Find the ID of the bad commit"],
+      ["git revert <commit-id>", "Creates a new commit that undoes it"],
+      ["git push", ""],
+    ],
+    w: "Do not use reset + push --force on a shared branch. revert is safe because it does not rewrite history.",
+  },
+  {
+    t: "Committed straight to main instead of a branch",
+    r: 1,
+    d: "Not pushed yet. You want to move that commit to a new branch.",
+    s: [
+      ["git branch <new-branch>", "Creates a branch at the current commit (the commit is kept there)"],
+      ["git reset --hard HEAD~1", "Moves main back to before that commit"],
+      ["git switch <new-branch>", "Continue on the new branch"],
+    ],
+    w: "Run git status first: the working directory must be clean, or reset --hard will delete unfinished changes.",
+  },
+  {
+    t: "In the middle of something but must switch branches",
+    r: 0,
+    d: "Not ready to commit, but you need to fix something on another branch.",
+    s: [
+      ["git stash", "Sets all changes aside"],
+      ["git switch <other-branch>", "… do the other work, commit …"],
+      ["git switch <previous-branch>", ""],
+      ["git stash pop", "Brings your unfinished work back"],
+    ],
+  },
+  {
+    t: "Push was rejected",
+    r: 0,
+    d: "“Updates were rejected…” — the remote has commits your machine does not.",
+    s: [
+      ["git pull", "Downloads and merges the new commits (you may need to resolve a conflict)"],
+      ["git push", ""],
+    ],
+    w: "Do not “fix” this with git push --force — you would delete your teammates' commits.",
+  },
+  {
+    t: "Conflict during merge or pull",
+    r: 1,
+    d: "Git wrote <<<<<<< ======= >>>>>>> markers into a file.",
+    s: [
+      ["git status", "See which files are in conflict"],
+      ["(open the file, keep the right content, delete the markers)", ""],
+      ["git add <file>", "Mark it as resolved"],
+      ["git commit", "Finish the merge"],
+      ["git merge --abort", "Or: give up and return to before the merge"],
+    ],
+  },
+  {
+    t: "Committed a secret file (.env, password, key)",
+    r: 2,
+    d: "The most serious incident for beginners.",
+    s: [
+      [
+        "(CHANGE / REVOKE that password or key NOW)",
+        "If it was pushed, treat it as leaked — even if you deleted it seconds later",
+      ],
+      ["git rm --cached .env", "Stop tracking the file but keep it on your machine"],
+      ['echo ".env" >> .gitignore', ""],
+      ['git commit -m "Remove .env from the repository"', ""],
+    ],
+    w: "The file is still in older commits. See the “Publishing safely” tab for removing it from history — but rotating the key always comes first.",
+  },
+  {
+    t: "Update my branch with the latest main",
+    r: 0,
+    d: "The branch you are working on has fallen behind main.",
+    s: [
+      ["git switch main", ""],
+      ["git pull", ""],
+      ["git switch <your-branch>", ""],
+      ["git merge main", "Brings main's new work into your branch"],
+    ],
+  },
+  {
+    t: "Deleted a commit or branch by accident",
+    r: 0,
+    d: "After a reset --hard or deleting the wrong branch.",
+    s: [
+      ["git reflog", "A log of everywhere HEAD has been (kept about 90 days by default)"],
+      ["git branch <rescue-branch> <commit-id>", "Create a branch pointing at the commit you found"],
+    ],
+    w: "reflog can only rescue what WAS committed. Deleted uncommitted changes are gone — so commit often.",
+  },
+];

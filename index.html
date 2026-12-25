@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học Git cho người mới bắt đầu — thực hành tương tác miễn phí</title>
+<meta name="description" content="Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.">
+<link rel="canonical" href="https://pha96.github.io/">
+<link rel="alternate" hreflang="vi" href="https://pha96.github.io/">
+<link rel="alternate" hreflang="en" href="https://pha96.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://pha96.github.io/en/">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e8590c">
+<!-- Privacy: no third-party requests are possible, and no referrer is sent when a visitor follows a link. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Học Git cho người mới bắt đầu — thực hành tương tác miễn phí">
+<meta property="og:description" content="Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.">
+<meta property="og:url" content="https://pha96.github.io/">
+<meta property="og:image" content="https://pha96.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Học Git cho người mới bắt đầu — thực hành tương tác miễn phí","description":"Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.","url":"https://pha96.github.io/","inLanguage":"vi","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Interactive tutorial","teaches":["Git cơ bản","commit","nhánh và merge","GitHub",".gitignore","xử lý merge conflict","bảo mật khi dùng Git"],"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"pha96","url":"https://github.com/pha96"}}</script>
+</head>
+<body>
+<header>
+  <h1><span>Git</span> cho người mới bắt đầu</h1>
+  <nav id="nav" aria-label="Các phần của trang">
+    <a href="#learn" class="on">1. Học tương tác</a>
+    <a href="#cases">2. Tình huống thường gặp</a>
+    <a href="#translate">3. Nói → lệnh Git</a>
+    <a href="#safety">4. An toàn khi đưa code lên</a>
+  </nav>
+  <div id="prog" role="status"></div>
+  <a class="lang" href="en/" hreflang="en" lang="en">English</a>
+</header>
+<noscript><p class="card nojs">Trang này cần bật JavaScript để chạy terminal mô phỏng và các bài tập tương tác.</p></noscript>
+<main>
+
+<section id="learn" class="on">
+  <h2>Học Git bằng cách gõ lệnh thật</h2>
+  <p class="lead">Đây là một terminal <b>mô phỏng</b> chạy ngay trong trình duyệt — bạn không thể làm hỏng gì cả. Git giống như nút “lưu game”: mỗi <b>commit</b> là một điểm lưu mà bạn có thể quay lại. Làm theo từng bước bên dưới, gõ lệnh rồi nhấn Enter.</p>
+  <div class="learn">
+    <div class="card lessons" id="lessons"></div>
+    <div class="card" id="lesson"></div>
+    <div>
+      <div class="term">
+        <div class="bar"><span>~/du-an — terminal mô phỏng</span><span><button type="button" id="btnHelp">help</button> · <button type="button" id="btnClear">xoá màn hình</button></span></div>
+        <div id="out" role="log" aria-live="polite"></div>
+        <div class="inrow"><span aria-hidden="true">$</span><input id="in" aria-label="Dòng lệnh" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gõ lệnh, ví dụ: git status"></div>
+      </div>
+      <div class="viz" id="viz"></div>
+      <p class="note mt8">Sơ đồ trên cập nhật sau mỗi lệnh: file đi từ <b>thư mục làm việc</b> → <code>git add</code> → <b>staging</b> → <code>git commit</code> → <b>kho cục bộ</b> → <code>git push</code> → <b>remote</b> (GitHub).</p>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>Những tình huống Git hay gặp nhất và cách xử lý</h2>
+  <p class="lead">Bấm vào từng tình huống để xem cách xử lý từng bước. Phần trong <code>&lt;ngoặc nhọn&gt;</code> là chỗ bạn thay bằng giá trị của mình.</p>
+  <div class="grid2" id="caseList"></div>
+</section>
+
+<section id="translate">
+  <h2>Nói điều bạn muốn → nhận câu lệnh Git</h2>
+  <p class="lead">Gõ bằng tiếng Việt (có dấu hay không dấu đều được). Bạn cũng có thể gõ một lệnh bắt đầu bằng <code>git</code> để xem nó nghĩa là gì.</p>
+  <div class="two">
+    <div>
+      <label class="sr-only" for="q">Bạn muốn làm gì với Git?</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Ví dụ: tôi lỡ commit nhầm, muốn huỷ nhưng giữ lại code">
+      <div class="chips" id="chips"></div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+    <div class="card" id="quiz"></div>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>An toàn khi đưa code lên Git và GitHub</h2>
+  <p class="lead">Lịch sử Git gần như <b>không bao giờ quên</b>. Thứ gì đã push lên một repo công khai thì coi như cả Internet đã thấy. Dành 5 phút cho phần này sẽ giúp bạn tránh những sự cố tốn kém nhất.</p>
+  <div class="stack" id="safeBody"></div>
+</section>
+</main>
+
+<footer>
+  <div class="card" id="privacy">
+    <h2>Tiến độ học và quyền riêng tư</h2>
+    <ul>
+      <li>Tiến độ (bài đã hoàn thành, ô checklist đã tích) chỉ được lưu trong bộ nhớ cục bộ của trình duyệt này, trên máy bạn.</li>
+      <li>Không cần tài khoản, không cookie, không công cụ theo dõi hay quảng cáo. Trang không gửi dữ liệu nào đi đâu và không tải bất cứ thứ gì từ máy chủ bên thứ ba.</li>
+      <li>Những lệnh bạn gõ trong terminal mô phỏng không được lưu lại.</li>
+      <li>Muốn học tiếp trên máy khác: xuất tiến độ ra file rồi nhập ở máy kia. Bạn có thể xoá dữ liệu bất cứ lúc nào.</li>
+      <li>Dùng máy tính chung? Người dùng sau có thể thấy tiến độ của bạn — hãy bấm “Xoá dữ liệu” khi học xong.</li>
+      <li>Trang được lưu trữ trên GitHub Pages; như mọi máy chủ web, GitHub có thể ghi nhật ký kỹ thuật (ví dụ địa chỉ IP) theo chính sách quyền riêng tư của họ.</li>
+    </ul>
+    <div class="data-actions">
+      <button type="button" class="btn" id="exportBtn">Xuất tiến độ</button>
+      <label class="btn" for="importFile">Nhập tiến độ</label>
+      <input class="sr-only" type="file" id="importFile" accept="application/json,.json">
+      <button type="button" class="btn" id="clearBtn">Xoá dữ liệu</button>
+      <span id="dataMsg" role="status"></span>
+    </div>
+  </div>
+  <p class="legal">© 2026 pha96. Mã nguồn phát hành theo giấy phép <a href="https://github.com/pha96/pha96.github.io/blob/main/LICENSE">MIT</a>; nội dung bài học theo giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a> — bạn được dùng lại khi ghi nguồn. <a href="https://github.com/pha96/pha96.github.io">Mã nguồn trên GitHub</a>.<br>Git và logo Git là nhãn hiệu của Software Freedom Conservancy; GitHub là nhãn hiệu của GitHub, Inc. Đây là dự án học tập độc lập, không liên kết với và không được bảo trợ bởi các tổ chức đó. Terminal trên trang là bản mô phỏng viết riêng, không chứa mã nguồn của Git.</p>
+</footer>
+
+<!-- Classic scripts (no ES modules) so the page also works when opened straight from disk.
+     Order matters: content → lesson logic → simulator → interface → start-up. -->
+<script src="js/content/vi/ui.js"></script>
+<script src="js/content/vi/lessons.js"></script>
+<script src="js/content/vi/cases.js"></script>
+<script src="js/content/vi/commands.js"></script>
+<script src="js/content/vi/safety.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/ui/utils.js"></script>
+<script src="js/ui/store.js"></script>
+<script src="js/ui/tabs.js"></script>
+<script src="js/ui/learn.js"></script>
+<script src="js/ui/cases.js"></script>
+<script src="js/ui/translate.js"></script>
+<script src="js/ui/safety.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

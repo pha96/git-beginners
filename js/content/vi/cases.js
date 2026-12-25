@@ -1,0 +1,173 @@
+/* Dữ liệu tab "Tình huống thường gặp". t: tiêu đề, r: mức rủi ro 0-2, d: mô tả, s: [lệnh, ghi chú], w: cảnh báo. */
+var CASES = [
+  {
+    t: "Bắt đầu dự án mới và đưa lên GitHub",
+    r: 0,
+    d: "Bạn có một thư mục code trên máy, muốn đưa lên GitHub lần đầu.",
+    s: [
+      ["git init", "Biến thư mục thành kho Git"],
+      ['echo ".env" >> .gitignore', "Tạo .gitignore TRƯỚC khi add bất cứ thứ gì"],
+      ["git status", "Rà lại danh sách file sắp được đưa lên"],
+      ["git add .", ""],
+      ['git commit -m "Commit đầu tiên"', ""],
+      ["git branch -M main", "Đặt tên nhánh chính là main"],
+      ["git remote add origin <url-repo>", "URL lấy từ trang repo vừa tạo trên GitHub"],
+      ["git push -u origin main", ""],
+    ],
+    w: "Khi tạo repo trên GitHub, hãy chọn Private nếu bạn chưa chắc code có được phép công khai hay không.",
+  },
+  {
+    t: "Lấy một dự án có sẵn về máy",
+    r: 0,
+    d: "Tham gia dự án của nhóm hoặc tải mã nguồn mở về.",
+    s: [
+      ["git clone <url-repo>", "Tải toàn bộ code + lịch sử vào thư mục mới"],
+      ["cd <ten-thu-muc>", ""],
+      ["git log --oneline -5", "Xem 5 commit gần nhất"],
+    ],
+  },
+  {
+    t: "Quy trình làm việc hằng ngày trong nhóm",
+    r: 0,
+    d: "Vòng lặp chuẩn: cập nhật → tạo nhánh → làm → đẩy lên → tạo Pull Request.",
+    s: [
+      ["git switch main", ""],
+      ["git pull", "Lấy code mới nhất"],
+      ["git switch -c <ten-tinh-nang>", "Mỗi việc một nhánh riêng"],
+      ["git add <file>", "… sau khi sửa code"],
+      ['git commit -m "Mô tả thay đổi"', ""],
+      ["git push -u origin <ten-tinh-nang>", "Rồi lên GitHub mở Pull Request để người khác xem lại"],
+    ],
+  },
+  {
+    t: "Viết sai lời nhắn commit (chưa push)",
+    r: 1,
+    d: "Vừa commit xong mới thấy gõ sai.",
+    s: [['git commit --amend -m "Lời nhắn đúng"', "Thay thế commit gần nhất"]],
+    w: "Chỉ dùng khi commit CHƯA được push. Đã push rồi thì cứ để vậy, hoặc trao đổi với nhóm.",
+  },
+  {
+    t: "Quên một file trong commit vừa rồi",
+    r: 1,
+    d: "Commit xong mới nhớ ra còn thiếu file.",
+    s: [
+      ["git add <file-bi-quen>", ""],
+      ["git commit --amend --no-edit", "Nhét thêm vào commit gần nhất, giữ nguyên lời nhắn"],
+    ],
+    w: "Tương tự: chỉ làm khi chưa push.",
+  },
+  {
+    t: "Sửa hỏng một file, muốn quay về bản cũ",
+    r: 1,
+    d: "File chưa add, bạn muốn bỏ hết thay đổi trong đó.",
+    s: [
+      ["git diff <file>", "Xem lại lần cuối mình sắp bỏ đi cái gì"],
+      ["git restore <file>", "Quay về bản ở commit gần nhất"],
+    ],
+    w: "Thay đổi bị bỏ là mất hẳn, Git không lưu lại.",
+  },
+  {
+    t: "Lỡ git add nhầm file",
+    r: 0,
+    d: "File chưa commit, chỉ mới nằm trong staging.",
+    s: [["git restore --staged <file>", "Gỡ khỏi staging, nội dung file vẫn nguyên"]],
+  },
+  {
+    t: "Muốn huỷ commit vừa tạo (chưa push)",
+    r: 1,
+    d: "Commit nhầm, commit quá sớm, hoặc muốn chia nhỏ lại.",
+    s: [
+      ["git reset --soft HEAD~1", "Gỡ commit, GIỮ thay đổi trong staging — lựa chọn an toàn"],
+      ["git reset --hard HEAD~1", "Gỡ commit và XOÁ luôn thay đổi — chỉ khi thật sự muốn vứt bỏ"],
+    ],
+    w: "--hard không có nút hoàn tác cho những thay đổi chưa commit. Phân vân thì dùng --soft.",
+  },
+  {
+    t: "Đã push một commit sai",
+    r: 0,
+    d: "Commit lỗi đã nằm trên remote, người khác có thể đã kéo về.",
+    s: [
+      ["git log --oneline", "Tìm mã của commit sai"],
+      ["git revert <ma-commit>", "Tạo commit mới đảo ngược commit sai"],
+      ["git push", ""],
+    ],
+    w: "Đừng dùng reset + push --force trên nhánh dùng chung. revert an toàn vì không sửa lịch sử.",
+  },
+  {
+    t: "Lỡ commit thẳng vào main thay vì nhánh riêng",
+    r: 1,
+    d: "Chưa push. Bạn muốn chuyển commit đó sang một nhánh mới.",
+    s: [
+      ["git branch <ten-nhanh-moi>", "Tạo nhánh mới tại commit hiện tại (commit được giữ ở đó)"],
+      ["git reset --hard HEAD~1", "Lùi main về trước commit đó"],
+      ["git switch <ten-nhanh-moi>", "Tiếp tục làm trên nhánh mới"],
+    ],
+    w: "Chạy git status trước: thư mục làm việc phải sạch, nếu không reset --hard sẽ xoá thay đổi dở.",
+  },
+  {
+    t: "Đang làm dở mà phải chuyển nhánh gấp",
+    r: 0,
+    d: "Chưa muốn commit, nhưng cần sang nhánh khác sửa lỗi.",
+    s: [
+      ["git stash", "Cất tạm mọi thay đổi"],
+      ["git switch <nhanh-khac>", "… làm việc khác, commit …"],
+      ["git switch <nhanh-cu>", ""],
+      ["git stash pop", "Lấy lại công việc dở"],
+    ],
+  },
+  {
+    t: "Push bị từ chối (rejected)",
+    r: 0,
+    d: "Thông báo “Updates were rejected…” — vì remote có commit mà máy bạn chưa có.",
+    s: [
+      ["git pull", "Kéo commit mới về và gộp (có thể phải xử lý conflict)"],
+      ["git push", ""],
+    ],
+    w: "Đừng “chữa cháy” bằng git push --force — bạn sẽ xoá commit của đồng đội.",
+  },
+  {
+    t: "Gặp conflict khi merge hoặc pull",
+    r: 1,
+    d: "Git ghi các dấu <<<<<<< ======= >>>>>>> vào file.",
+    s: [
+      ["git status", "Xem file nào đang conflict"],
+      ["(mở file, chọn nội dung đúng, xoá các dấu đánh dấu)", ""],
+      ["git add <file>", "Đánh dấu đã giải quyết"],
+      ["git commit", "Hoàn tất merge"],
+      ["git merge --abort", "Hoặc: bỏ cuộc, quay về trước khi merge"],
+    ],
+  },
+  {
+    t: "Lỡ commit file bí mật (.env, mật khẩu, key)",
+    r: 2,
+    d: "Đây là sự cố nghiêm trọng nhất với người mới.",
+    s: [
+      ["(ĐỔI/THU HỒI mật khẩu hoặc key đó NGAY)", "Nếu đã push: coi như đã lộ, kể cả khi xoá ngay sau đó"],
+      ["git rm --cached .env", "Ngừng theo dõi file, vẫn giữ trên máy"],
+      ['echo ".env" >> .gitignore', ""],
+      ['git commit -m "Gỡ .env khỏi repo"', ""],
+    ],
+    w: "File vẫn nằm trong lịch sử commit cũ. Xem tab “An toàn” để biết cách xoá khỏi lịch sử — nhưng đổi key luôn là việc đầu tiên.",
+  },
+  {
+    t: "Cập nhật nhánh của mình với main mới nhất",
+    r: 0,
+    d: "Nhánh bạn đang làm đã cũ so với main.",
+    s: [
+      ["git switch main", ""],
+      ["git pull", ""],
+      ["git switch <nhanh-cua-ban>", ""],
+      ["git merge main", "Gộp cái mới của main vào nhánh bạn"],
+    ],
+  },
+  {
+    t: "Lỡ xoá commit hoặc nhánh, muốn tìm lại",
+    r: 0,
+    d: "Sau một lần reset --hard hoặc xoá nhánh nhầm.",
+    s: [
+      ["git reflog", "Nhật ký mọi vị trí HEAD từng đứng (mặc định giữ khoảng 90 ngày)"],
+      ["git branch <ten-nhanh-cuu-ho> <ma-commit>", "Tạo nhánh trỏ vào commit tìm được"],
+    ],
+    w: "reflog chỉ cứu được thứ ĐÃ commit. Thay đổi chưa commit mà bị xoá thì không cứu được — vì vậy hãy commit thường xuyên.",
+  },
+];
