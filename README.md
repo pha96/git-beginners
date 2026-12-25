@@ -1,6 +1,6 @@
 # Git cho người mới bắt đầu · Git for beginners
 
-**https://pha96.github.io** (Tiếng Việt) · **https://pha96.github.io/en/** (English)
+**https://pha96.github.io/git-beginners** (Tiếng Việt) · **https://pha96.github.io/git-beginners/en/** (English)
 
 A free, interactive Git tutorial for complete beginners: a simulated terminal with guided lessons, the most common real-world situations, a "say it → Git command" finder, and a safety guide for publishing code. Static site, no build step, no dependencies, no tracking.
 
@@ -11,7 +11,7 @@ Trang học Git tương tác, miễn phí: terminal mô phỏng với bài học
 ```
 index.html              Trang tiếng Việt (khung + văn bản tĩnh + thẻ SEO)
 en/index.html           Trang tiếng Anh (cùng khung, khác văn bản)
-404.html  robots.txt  sitemap.xml  assets/   SEO và hình ảnh
+404.html  sitemap.xml  assets/   SEO và hình ảnh
 css/styles.css          Giao diện
 js/sim.js               Bộ mô phỏng Git + shell (không đụng DOM)
 js/lessons.js           Logic bài học dùng chung: thứ tự bài, hàm chấm từng bước

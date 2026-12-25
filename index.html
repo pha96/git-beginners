@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học Git cho người mới bắt đầu — thực hành tương tác miễn phí</title>
 <meta name="description" content="Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.">
-<link rel="canonical" href="https://pha96.github.io/">
-<link rel="alternate" hreflang="vi" href="https://pha96.github.io/">
-<link rel="alternate" hreflang="en" href="https://pha96.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://pha96.github.io/en/">
+<link rel="canonical" href="https://pha96.github.io/git-beginners/">
+<link rel="alternate" hreflang="vi" href="https://pha96.github.io/git-beginners/">
+<link rel="alternate" hreflang="en" href="https://pha96.github.io/git-beginners/en/">
+<link rel="alternate" hreflang="x-default" href="https://pha96.github.io/git-beginners/en/">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e8590c">
@@ -18,8 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Học Git cho người mới bắt đầu — thực hành tương tác miễn phí">
 <meta property="og:description" content="Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.">
-<meta property="og:url" content="https://pha96.github.io/">
-<meta property="og:image" content="https://pha96.github.io/assets/og-image.png">
+<meta property="og:url" content="https://pha96.github.io/git-beginners/">
+<meta property="og:image" content="https://pha96.github.io/git-beginners/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="vi_VN">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Học Git cho người mới bắt đầu — thực hành tương tác miễn phí","description":"Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.","url":"https://pha96.github.io/","inLanguage":"vi","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Interactive tutorial","teaches":["Git cơ bản","commit","nhánh và merge","GitHub",".gitignore","xử lý merge conflict","bảo mật khi dùng Git"],"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"pha96","url":"https://github.com/pha96"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Học Git cho người mới bắt đầu — thực hành tương tác miễn phí","description":"Học Git từ con số 0 bằng terminal mô phỏng ngay trên trình duyệt: commit, nhánh, đưa code lên GitHub, xử lý conflict, tra lệnh Git bằng tiếng Việt và checklist an toàn trước khi push.","url":"https://pha96.github.io/git-beginners/","inLanguage":"vi","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Interactive tutorial","teaches":["Git cơ bản","commit","nhánh và merge","GitHub",".gitignore","xử lý merge conflict","bảo mật khi dùng Git"],"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"pha96","url":"https://github.com/pha96"}}</script>
 </head>
 <body>
 <header>
@@ -108,7 +108,7 @@
       <span id="dataMsg" role="status"></span>
     </div>
   </div>
-  <p class="legal">© 2026 pha96. Mã nguồn phát hành theo giấy phép <a href="https://github.com/pha96/pha96.github.io/blob/main/LICENSE">MIT</a>; nội dung bài học theo giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a> — bạn được dùng lại khi ghi nguồn. <a href="https://github.com/pha96/pha96.github.io">Mã nguồn trên GitHub</a>.<br>Git và logo Git là nhãn hiệu của Software Freedom Conservancy; GitHub là nhãn hiệu của GitHub, Inc. Đây là dự án học tập độc lập, không liên kết với và không được bảo trợ bởi các tổ chức đó. Terminal trên trang là bản mô phỏng viết riêng, không chứa mã nguồn của Git.</p>
+  <p class="legal">© 2026 pha96. Mã nguồn phát hành theo giấy phép <a href="https://github.com/pha96/git-beginners/blob/main/LICENSE">MIT</a>; nội dung bài học theo giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a> — bạn được dùng lại khi ghi nguồn. <a href="https://github.com/pha96/git-beginners">Mã nguồn trên GitHub</a>.<br>Git và logo Git là nhãn hiệu của Software Freedom Conservancy; GitHub là nhãn hiệu của GitHub, Inc. Đây là dự án học tập độc lập, không liên kết với và không được bảo trợ bởi các tổ chức đó. Terminal trên trang là bản mô phỏng viết riêng, không chứa mã nguồn của Git.</p>
 </footer>
 
 <!-- Classic scripts (no ES modules) so the page also works when opened straight from disk.

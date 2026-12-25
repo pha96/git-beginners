@@ -7,7 +7,7 @@ licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
 You may copy, adapt and redistribute it, including commercially, as long as
 you give appropriate credit (for example: "Git for beginners by pha96,
-https://pha96.github.io, CC BY 4.0") and indicate whether you made changes.
+https://pha96.github.io/git-beginners, CC BY 4.0") and indicate whether you made changes.
 
 Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
 
